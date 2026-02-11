@@ -6,7 +6,7 @@
  */
 
 import { useAppStore } from '@/stores/useAppStore'
-import { useAuthStore } from '@/stores/useAuthStore'
+import { useAuthStore } from '../auth/auth.store'
 import { HomeView } from './components/HomeView'
 
 export function Home() {
@@ -17,7 +17,7 @@ export function Home() {
   const toggleSidebar = useAppStore((s) => s.toggleSidebar)
   
   const user = useAuthStore((s) => s.user)
-  const logout = useAuthStore((s) => s.logout)
+  const clear = useAuthStore((s) => s.clear)
 
   return (
     <HomeView
@@ -26,7 +26,7 @@ export function Home() {
       userName={user?.name}
       onToggleTheme={toggleTheme}
       onToggleSidebar={toggleSidebar}
-      onLogout={logout}
+      onLogout={clear}
     />
   )
 }
